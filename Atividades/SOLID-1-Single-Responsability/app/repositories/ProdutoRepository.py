@@ -1,4 +1,4 @@
-from app.bd.BDConexao import BDConexao
+from app.bd.BDConexao import ConexaoSqlite
 
 class ProdutoRepository:
     @staticmethod
@@ -20,7 +20,7 @@ class ProdutoRepository:
             ORDER BY pro.descricao
         '''
 
-        return BDConexao.conexao().cursor().execute(sql).fetchall()
+        return ConexaoSqlite.conexao().cursor().execute(sql).fetchall()
 
     @staticmethod
     def buscar(id):
@@ -41,7 +41,7 @@ class ProdutoRepository:
             WHERE pro.id=?
         '''
 
-        registro = BDConexao.conexao().cursor().execute(sql,(id,)).fetchone()
+        registro = ConexaoSqlite.conexao().cursor().execute(sql,(id,)).fetchone()
 
         return {
             'id': registro[0],
@@ -64,7 +64,7 @@ class ProdutoRepository:
             VALUES (?, ?, ?, ?)
         '''
 
-        conexao = BDConexao.conexao()
+        conexao = ConexaoSqlite.conexao()
         conexao.cursor().execute(
             sql,
             (
@@ -88,7 +88,7 @@ class ProdutoRepository:
             WHERE id=?
         '''
 
-        conexao = BDConexao.conexao()
+        conexao = ConexaoSqlite.conexao()
         conexao.cursor().execute(
             sql,
             (
@@ -107,6 +107,6 @@ class ProdutoRepository:
             DELETE FROM Produto
             WHERE id=?
         '''
-        conexao = BDConexao.conexao()
+        conexao = ConexaoSqlite.conexao()
         conexao.cursor().execute(sql,(id,))
         conexao.commit()

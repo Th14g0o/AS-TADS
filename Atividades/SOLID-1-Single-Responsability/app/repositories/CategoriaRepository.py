@@ -1,4 +1,4 @@
-from app.bd.BDConexao import BDConexao
+from app.bd.BDConexao import ConexaoSqlite
 
 class CategoriaRepository:
     @staticmethod
@@ -6,10 +6,10 @@ class CategoriaRepository:
         sql = '''
             SELECT id, descricao
             FROM Categoria
-            ORDER BY descricao
+            ORDER BY id
         '''
 
-        return BDConexao.conexao().cursor().execute(sql).fetchall()
+        return ConexaoSqlite.conexao().cursor().execute(sql).fetchall()
 
     @staticmethod
     def buscar(id):
@@ -19,7 +19,7 @@ class CategoriaRepository:
             WHERE id=?
         '''
 
-        registro = BDConexao.conexao().cursor().execute(
+        registro = ConexaoSqlite.conexao().cursor().execute(
             sql,
             (id,)
         ).fetchone()
@@ -37,7 +37,7 @@ class CategoriaRepository:
             VALUES(?)
         '''
 
-        conexao = BDConexao.conexao()
+        conexao = ConexaoSqlite.conexao()
         conexao.cursor().execute(sql, (descricao,))
         conexao.commit()
 
@@ -49,7 +49,7 @@ class CategoriaRepository:
             WHERE id=?
         '''
 
-        conexao = BDConexao.conexao()
+        conexao = ConexaoSqlite.conexao()
         conexao.cursor().execute(
             sql,
             (descricao, id)
@@ -63,6 +63,6 @@ class CategoriaRepository:
             WHERE id=?
         '''
 
-        conexao = BDConexao.conexao()
+        conexao = ConexaoSqlite.conexao()
         conexao.cursor().execute(sql, (id,))
         conexao.commit()
