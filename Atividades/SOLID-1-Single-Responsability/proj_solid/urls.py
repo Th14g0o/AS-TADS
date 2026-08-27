@@ -19,15 +19,15 @@ from django.urls import path
 from django.conf import settings
 from django.conf.urls.static import static
 
-from app.views.home import home
-from app.views.categorias import categorias
-from app.views.produtos import produtos
+from app.views.categorias import CategoriaAcoes, CategoriaExibir
+from app.views.produtos import ProdutoAcoes, ProdutoExibir
+from app.views.home import Home
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     
     # define as rotas de URL da nossa aplicacao
-    path('', home, name='home'),
+    path('', Home.home, name='home'),
     
     # path('instrucoes/', 'instrucoes/instrucoes.html', name='instrucoes'),
 
@@ -40,10 +40,13 @@ urlpatterns = [
     #   - categorias/alterar/<id>/ : exibe a página de alteracao de registro
     #   - categorias/excluir/<id>/ : exibe a página de exclusao de registro
     #   - categorias/salvar/       : insere, altera ou exclui um registro do BD
-    # 
-    path('categorias/', categorias, name='categorias'),
-    path('categorias/<str:acao>/', categorias, name='categorias' ), 
-    path('categorias/<str:acao>/<int:id>/', categorias, name='categorias'),
+    
+    # Rotas para 'Categorias'
+    path('categorias/', CategoriaAcoes.categoria_listar, name='categorias'),
+    path('categorias/incluir/', CategoriaExibir.categoria_exibir_inclusao, name='categoria_exibir_inclusao'), 
+    path('categorias/alterar/<int:id>/', CategoriaExibir.categoria_exibir_alterar, name='categoria_exibir_alterar'),
+    path('categorias/excluir/<int:id>/', CategoriaExibir.categoria_exibir_excluir, name='categoria_exibir_excluir'),
+    path('categorias/salvar/', CategoriaAcoes.categoria_salvar, name='categoria_salvar'),
 
     # ===========================================================================
     # Rotas: PRODUTO
@@ -54,10 +57,11 @@ urlpatterns = [
     #   - produtos/salvar/       : insere, altera ou exclui um registro do BD
     # 
     # 
-    path('produtos/', produtos, name='produtos'),
-    path('produtos/<str:acao>/', produtos, name='produtos' ), 
-    path('produtos/<str:acao>/<int:id>/', produtos, name='produtos'),
-
+    path('produtos/', ProdutoAcoes.produto_listar, name='produtos'),
+    path('produtos/incluir/', ProdutoExibir.produto_exibir_inclusao, name='produto_exibir_inclusao'), 
+    path('produtos/alterar/<int:id>/', ProdutoExibir.produto_exibir_alterar, name='produto_exibir_alterar'),
+    path('produtos/excluir/<int:id>/', ProdutoExibir.produto_exibir_excluir, name='produto_exibir_excluir'),
+    path('produtos/salvar/', ProdutoAcoes.produto_salvar, name='produto_salvar')
 ] 
 
 urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)

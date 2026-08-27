@@ -1,69 +1,39 @@
 from django.http import HttpResponseRedirect
 from django.shortcuts import render
 from django.urls import reverse
+from django.views import View
 
 from app.forms.CategoriaForm import CategoriaForm
 from app.repositories.CategoriaRepository import CategoriaRepository
 
-def categorias(request, acao=None, id=None):
-    try:
-        if acao is None:
-            registros = CategoriaRepository.listar()
+class CategoriaAcoes:
+    def categoria_salvar(request):
+        acao = request.POST.get('acao')
+        form = request.POST
 
-            return render(
-                request,
-                'categorias_listar.html',
-                {'registros': registros}
-            )
-
-        elif acao == 'salvar':
-            form_data = request.POST
-            acao_form = form_data['acao']
-
-            if acao_form == 'Inclusão':
-                CategoriaRepository.inserir(form_data['descricao'])
-
-            elif acao_form == 'Exclusão':
-                CategoriaRepository.excluir(form_data['id'])
-
-            else:
-                CategoriaRepository.alterar(
-                    form_data['id'],
-                    form_data['descricao']
-                )
-
-            return HttpResponseRedirect(reverse('categorias'))
-
-        elif acao == 'incluir':
-            return render(
-                request,
-                'categorias_editar.html',
-                {
-                    'acao': 'Inclusão',
-                    'form': CategoriaForm()
-                }
-            )
-
-        elif acao in ['alterar', 'excluir']:
-            registro = CategoriaRepository.buscar(id)
-
-            acao_texto = 'Alteração' if acao == 'alterar' else 'Exclusão'
-
-            return render(
-                request,
-                'categorias_editar.html',
-                {
-                    'acao': acao_texto,
-                    'form': CategoriaForm(initial=registro)
-                }
-            )
-
+        if acao == 'Inclusão':
+            CategoriaRepository.inserir(form['descricao'])
+        elif acao == 'Exclusão':
+            CategoriaRepository.excluir(form['id'])
         else:
-            raise Exception('Ação inválida')
+            CategoriaRepository.alterar(form['id'], form['descricao'])
+        return HttpResponseRedirect(reverse("categorias"))
+            
+    def categoria_listar(request):
+        try:
+            registros = CategoriaRepository.listar()
+            return render(request, 'categorias_listar.html', {'acao': 'Listagem', 'registros': registros})
+        except Exception as err:
+            return render(request, 'home.html', {'ERRO': err})
 
-    except Exception as err:
-        return render(
-            request,
-            'home.html',
-            {'ERRO': err}
-        )
+class CategoriaExibir:
+    def categoria_exibir_alterar(request, id):
+        registro = CategoriaRepository.buscar(id)
+        return render(request, 'categorias_editar.html', {'acao': 'Alteração', 'form': CategoriaForm(initial=registro)})
+    
+    def categoria_exibir_inclusao(request):
+        return render(request, 'categorias_editar.html', {'acao': 'Inclusão', 'form': CategoriaForm()})
+
+    def categoria_exibir_excluir(request, id):
+        registro = CategoriaRepository.buscar(id)
+        return render(request, 'categorias_editar.html', {'acao': 'Exclusão', 'form': CategoriaForm(initial=registro)})

@@ -11,10 +11,10 @@ class ProdutoForm(forms.Form):
 
     # construtor do Formulario
     def __init__(self, *args, **kwargs):
-            # chama construtor da classe-Pai
-            super().__init__(*args, **kwargs)
-            # obtem os registros da tabela Departamentos
-            categorias = CategoriaRepository.listar()
-            # carrega as categorias no <select> da página usando o ChoiceField
-            self.fields['categoria_id'].choices = categorias
+        # chama construtor da classe-Pai
+        super().__init__(*args, **kwargs)
+        # obtem os registros da tabela Departamentos
+        categorias = CategoriaRepository.listar()
+        # carrega as categorias no <select> da página usando o ChoiceField
+        self.fields['categoria_id'].choices = categorias
 
