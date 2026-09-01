@@ -1,4 +1,6 @@
 from django.shortcuts import render
 
-def home(request):
-    return render(request, 'home.html')
+class HomeView:
+    @staticmethod
+    def home(request):
+        return render(request, 'home.html')

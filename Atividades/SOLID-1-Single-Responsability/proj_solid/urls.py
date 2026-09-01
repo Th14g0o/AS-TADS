@@ -19,15 +19,15 @@ from django.urls import path
 from django.conf import settings
 from django.conf.urls.static import static
 
-from app.views.home import home
-from app.views.categorias import categorias
-from app.views.produtos import produtos
+from app.views.home import HomeView
+from app.views.categorias import CategoriaView
+from app.views.produtos import ProdutoView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     
     # define as rotas de URL da nossa aplicacao
-    path('', home, name='home'),
+    path('', HomeView.home, name='home'),
     
     # path('instrucoes/', 'instrucoes/instrucoes.html', name='instrucoes'),
 
@@ -41,9 +41,9 @@ urlpatterns = [
     #   - categorias/excluir/<id>/ : exibe a página de exclusao de registro
     #   - categorias/salvar/       : insere, altera ou exclui um registro do BD
     # 
-    path('categorias/', categorias, name='categorias'),
-    path('categorias/<str:acao>/', categorias, name='categorias' ), 
-    path('categorias/<str:acao>/<int:id>/', categorias, name='categorias'),
+    path('categorias/', CategoriaView.categorias, name='categorias'),
+    path('categorias/<str:acao>/', CategoriaView.categorias, name='categorias' ), 
+    path('categorias/<str:acao>/<int:id>/', CategoriaView.categorias, name='categorias'),
 
     # ===========================================================================
     # Rotas: PRODUTO
@@ -54,9 +54,9 @@ urlpatterns = [
     #   - produtos/salvar/       : insere, altera ou exclui um registro do BD
     # 
     # 
-    path('produtos/', produtos, name='produtos'),
-    path('produtos/<str:acao>/', produtos, name='produtos' ), 
-    path('produtos/<str:acao>/<int:id>/', produtos, name='produtos'),
+    path('produtos/', ProdutoView.produtos, name='produtos'),
+    path('produtos/<str:acao>/',  ProdutoView.produtos, name='produtos' ), 
+    path('produtos/<str:acao>/<int:id>/',  ProdutoView.produtos, name='produtos'),
 
 ] 
 
